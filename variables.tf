@@ -16,6 +16,9 @@ Optional:
     - resource_query (block):
         - query (required)
         - type (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -34,6 +37,10 @@ EOT
     resource_query = optional(object({
       query = string
       type  = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
